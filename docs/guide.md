@@ -592,11 +592,9 @@ Builds made this way say `1.0.0` in `caravan version` (the version in the source
 v1.0.0` builds the three with that version in them, packs one archive per
 OS (`caravan-v1.0.0-linux-amd64.tar.gz`, `…-macos-arm64.tar.gz`,
 `…-windows-amd64.zip`; the archives keep the executable bit) and writes
-`SHA256SUMS` and the release notes into `dist/release`. Pushing a tag such
-as `v1.0.0` to GitHub does the same in GitHub Actions
-(`.github/workflows/release.yml`), after the tests, and creates the
-release. *The script is tested; the workflow hasn't run yet: no tag has
-been pushed.*
+`SHA256SUMS` and the release notes (`NOTES.md`) into `dist/release`. Then
+on GitHub, **Releases → Draft a new release**: the tag (`v1.0.0`), the
+notes as the description, and the archives and `SHA256SUMS` as files.
 
 **Updating:** put the new Caravan on every machine, not just the leader. A
 new Caravan can move to a newer llama.cpp, and machines on different
