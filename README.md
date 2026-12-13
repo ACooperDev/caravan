@@ -64,11 +64,13 @@ More: [What to expect](docs/guide.md#what-to-expect) ·
 ## Quick start
 
 **1. Get Caravan on every machine.** One file per OS, nothing else to
-install. Download it from the Releases page *(coming soon)*, or build all
-three with Go:
+install. Download it from the
+[Releases page](https://github.com/ACooperDev/caravan/releases/latest):
+`…-linux-amd64.tar.gz`, `…-macos-arm64.tar.gz` or `…-windows-amd64.zip`,
+then unpack it. Or build all three with Go:
 
 ```bash
-git clone <repo-url> caravan && cd caravan
+git clone https://github.com/ACooperDev/caravan.git && cd caravan
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/caravan ./cmd/caravan
 GOOS=windows GOARCH=amd64 go build -o dist/windows/caravan.exe ./cmd/caravan
 GOOS=darwin  GOARCH=arm64 go build -o dist/macos/caravan ./cmd/caravan

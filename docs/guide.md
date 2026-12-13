@@ -576,11 +576,14 @@ because `ggml-rpc-server` has no security of its own.
 
 ### 1. Get Caravan
 
-Download the file for each machine's OS from the Releases page *(coming
-soon)*, or build them all on any machine with Go:
+Download the file for each machine's OS from the
+[Releases page](https://github.com/ACooperDev/caravan/releases/latest)
+(`…-linux-amd64.tar.gz`, `…-macos-arm64.tar.gz` or `…-windows-amd64.zip`)
+and unpack it; the release notes show a `curl` line, and `SHA256SUMS`
+checks the download. Or build them all on any machine with Go:
 
 ```bash
-git clone <repo-url> caravan && cd caravan
+git clone https://github.com/ACooperDev/caravan.git && cd caravan
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o dist/linux/caravan ./cmd/caravan  # any distribution
 GOOS=windows GOARCH=amd64 go build -o dist/windows/caravan.exe ./cmd/caravan
 GOOS=darwin  GOARCH=arm64 go build -o dist/macos/caravan ./cmd/caravan
