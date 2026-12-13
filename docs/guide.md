@@ -586,14 +586,14 @@ GOOS=windows GOARCH=amd64 go build -o dist/windows/caravan.exe ./cmd/caravan
 GOOS=darwin  GOARCH=arm64 go build -o dist/macos/caravan ./cmd/caravan
 ```
 
-Builds made this way say `0.0.0-dev` in `caravan version`.
+Builds made this way say `1.0.0` in `caravan version` (the version in the source); a release says its own number.
 
 **Making a release** (for whoever publishes Caravan): `scripts/release.sh
-v0.1.0` builds the three with that version in them, packs one archive per
-OS (`caravan-v0.1.0-linux-amd64.tar.gz`, `…-macos-arm64.tar.gz`,
+v1.0.0` builds the three with that version in them, packs one archive per
+OS (`caravan-v1.0.0-linux-amd64.tar.gz`, `…-macos-arm64.tar.gz`,
 `…-windows-amd64.zip`; the archives keep the executable bit) and writes
 `SHA256SUMS` and the release notes into `dist/release`. Pushing a tag such
-as `v0.1.0` to GitHub does the same in GitHub Actions
+as `v1.0.0` to GitHub does the same in GitHub Actions
 (`.github/workflows/release.yml`), after the tests, and creates the
 release. *The script is tested; the workflow hasn't run yet: no tag has
 been pushed.*

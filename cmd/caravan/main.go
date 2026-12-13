@@ -8,7 +8,7 @@ import (
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
-var version = "0.0.0-dev"
+var version = "1.0.0"
 
 const usage = `Caravan pools the GPUs of the computers on your network.
 

@@ -1,13 +1,13 @@
 #!/bin/sh
 # Builds a release: one archive per OS, with the version in each build, and
-# SHA256SUMS. Usage: scripts/release.sh v0.1.0   (output in dist/release)
+# SHA256SUMS. Usage: scripts/release.sh v1.0.0   (output in dist/release)
 set -eu
 version=${1:?usage: scripts/release.sh vX.Y.Z}
-case $version in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "version must look like v0.1.0" >&2; exit 1 ;; esac
+case $version in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "version must look like v1.0.0" >&2; exit 1 ;; esac
 cd "$(dirname "$0")/.."
 out=dist/release
 rm -rf "$out" && mkdir -p "$out"
-flags="-s -w -X main.version=$version"
+flags="-s -w -X main.version=${version#v}"
 
 build() { # os arch name archive-type
 	dir=$(mktemp -d)
